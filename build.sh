@@ -23,7 +23,7 @@ cat <<'MESSAGE'
 Building the macOS trial app and input method
 MESSAGE
 common=("$src/Store.swift" "$src/Diagnostics.swift" "$src/PhraseEntry.swift" "$src/Engine.swift" "$src/Keyboard.swift" "$src/CandidateRow.swift"
-        "$src/ReleaseUpdates.swift" "$src/UpdateController.swift")
+        "$src/ReleaseUpdates.swift" "$src/UpdateDownload.swift" "$src/UpdateController.swift")
 for arch in ${SHUNSHOU_ARCHS:-arm64 x86_64}; do
     xcrun swiftc -O -swift-version 5 -target "$arch-apple-macos13.0" -module-name ShunshouTrial \
         "${common[@]}" "$src/Trial.swift" "$src/PhraseEditor.swift" "$src/Installer.swift" -o "$build_dir/Trial-$arch" &

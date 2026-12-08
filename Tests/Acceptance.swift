@@ -46,7 +46,10 @@ struct Acceptance {
         let newer = try ReleaseUpdate.newest(in: releaseFeed, after: ReleaseVersion("0.2.18")!)
         equal(newer?.version.description, "0.2.100", "updates pick the newest published macOS package by numeric version")
         equal(newer?.page.absoluteString, "https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.100",
-              "update action opens the official release page")
+              "release notes link opens the official release page")
+        equal(newer?.packageURL.absoluteString,
+              "https://github.com/MichaelHong/shunshou-pinyin/releases/download/v0.2.100/Shunshou-Pinyin-0.2.100-macOS.pkg",
+              "download action points directly at the verified package asset")
         equal(try ReleaseUpdate.newest(in: releaseFeed, after: ReleaseVersion("0.2.100")!), nil,
               "same and older builds do not produce an update")
         equal([ReleaseVersion("v0.02.18"), ReleaseVersion("v0.2.18-rc.1"), ReleaseVersion("0.2.18.1")].allSatisfy { $0 == nil },
