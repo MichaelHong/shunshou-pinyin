@@ -683,11 +683,21 @@ private struct TrialWindow: View {
 
 @main
 struct ShunshouTrialApp: App {
+    @AppStorage(UpdatePreferences.automaticKey, store: UpdatePreferences.defaults) private var automaticUpdates = true
+
     var body: some Scene {
         Window(TrialLaunch.title, id: "main") {
             TrialWindow()
         }
         .defaultSize(width: 910, height: 630)
         .windowResizability(.contentMinSize)
+        .commands {
+            if !TrialLaunch.isVerification {
+                CommandGroup(after: .appInfo) {
+                    Button("检查更新…") { UpdateController.shared.check(manually: true) }
+                    Toggle("自动检查更新", isOn: $automaticUpdates)
+                }
+            }
+        }
     }
 }

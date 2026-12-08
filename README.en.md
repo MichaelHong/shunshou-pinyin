@@ -1,4 +1,4 @@
-# Shunshou Pinyin 0.2.17
+# Shunshou Pinyin 0.2.18
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -6,13 +6,21 @@ Shunshou Pinyin is an offline Simplified Chinese input method for macOS. It rank
 
 ## Download and install
 
-1. Download `Shunshou-Pinyin-0.2.17-macOS.pkg` from the [v0.2.17 prerelease](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.17) and double-click it. **If macOS says it cannot verify the package**, confirm that it came from the GitHub release above. Go to **System Settings → Privacy & Security**, scroll to **Security**, select **Open Anyway** for the package, and confirm the prompt. [Apple installation guidance](https://support.apple.com/en-us/102445)
+1. Download `Shunshou-Pinyin-0.2.18-macOS.pkg` from the [v0.2.18 prerelease](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.18) and double-click it. **If macOS says it cannot verify the package**, confirm that it came from the GitHub release above. Go to **System Settings → Privacy & Security**, scroll to **Security**, select **Open Anyway** for the package, and confirm the prompt. [Apple installation guidance](https://support.apple.com/en-us/102445)
 2. Install the package for the current user. In Finder, open `~/Applications` and launch **顺手拼音**.
 3. Click **添加到 macOS** (Add to macOS), then select **顺手拼音** from the input menu. If the input source is missing from the menu, open **System Settings → Keyboard → Input Sources → Edit** and add it under Simplified Chinese.
 
 The package supports macOS 13 or later on Apple silicon and Intel Macs. The interface is in Simplified Chinese. This test build uses ad hoc app signatures and the installer has yet to receive Apple Developer ID signing and notarization.
 
-## What's new in 0.2.17
+## Update reminders
+
+Starting with 0.2.18, Shunshou Pinyin checks GitHub in the background about once a day while you use the system input method. When a newer version with a macOS installer is available, a reminder appears in the upper-right corner of the screen. Each version prompts once. Select **前往 GitHub** (Open GitHub) to read the release notes and download the installer. You confirm installation yourself.
+
+Select **检查更新…** (Check for Updates) in the input source menu or the app menu to check immediately. Toggle **自动检查更新** (Automatically Check for Updates) in the app menu to turn off background checks. The check only reads public release information. Your keystrokes, text, and personal dictionary stay on your Mac. Users of earlier versions need to install 0.2.18 or later manually once.
+
+To notify users, publish a GitHub Release with the tag `vX.Y.Z` and include the installer asset `Shunshou-Pinyin-X.Y.Z-macOS.pkg`. Published prereleases also qualify. [GitHub Releases](https://github.com/MichaelHong/shunshou-pinyin/releases)
+
+## Typing experience
 
 Tap and release either Shift key to switch between Chinese and English. A brief **中** (Chinese) or **英** (English) indicator appears near the caret.
 

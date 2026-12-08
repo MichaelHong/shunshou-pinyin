@@ -28,6 +28,30 @@ struct Acceptance {
             print("PASS \(label)")
         }
 
+        func release(_ tag: String, draft: Bool = false, state: String = "uploaded",
+                     host: String = "github.com", withPackage: Bool = true) -> [String: Any] {
+            let name = "Shunshou-Pinyin-\(tag.dropFirst())-macOS.pkg"
+            let assets: [[String: Any]] = withPackage ? [[
+                "name": name, "state": state, "size": 123,
+                "browser_download_url": "https://\(host)/MichaelHong/shunshou-pinyin/releases/download/\(tag)/\(name)"
+            ]] : []
+            return ["tag_name": tag, "draft": draft, "published_at": "2026-12-08T09:02:49Z",
+                    "prerelease": true, "assets": assets]
+        }
+        let releaseFeed = try JSONSerialization.data(withJSONObject: [
+            release("v0.2.18"), release("v0.2.100"), release("v0.2.19"), release("v0.3.0", draft: true),
+            release("v0.3.1", state: "new"), release("v0.3.2", withPackage: false),
+            release("v0.3.3", host: "example.com"), release("v0.3.4-invalid")
+        ])
+        let newer = try ReleaseUpdate.newest(in: releaseFeed, after: ReleaseVersion("0.2.18")!)
+        equal(newer?.version.description, "0.2.100", "updates pick the newest published macOS package by numeric version")
+        equal(newer?.page.absoluteString, "https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.100",
+              "update action opens the official release page")
+        equal(try ReleaseUpdate.newest(in: releaseFeed, after: ReleaseVersion("0.2.100")!), nil,
+              "same and older builds do not produce an update")
+        equal([ReleaseVersion("v0.02.18"), ReleaseVersion("v0.2.18-rc.1"), ReleaseVersion("0.2.18.1")].allSatisfy { $0 == nil },
+              true, "malformed release tags do not match a published package")
+
         equal(engine.entryCount >= 252_000, true, "general and ecommerce lexicons load together")
         equal(store.words(matching: "seed", profile: profile).first?.text,
               "既有短语", "upgrading preserves old custom words")

@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/shunshou-test.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
-xcrun swiftc -O -swift-version 5 Sources/{Store,Diagnostics,PhraseEntry,Engine,Keyboard}.swift Tests/Acceptance.swift -o "$scratch/acceptance"
+xcrun swiftc -O -swift-version 5 Sources/{Store,Diagnostics,PhraseEntry,Engine,Keyboard,ReleaseUpdates}.swift Tests/Acceptance.swift -o "$scratch/acceptance"
 /usr/bin/sqlite3 -bail "$scratch/test.sqlite3" <<'SQL'
 CREATE TABLE words (
   profile TEXT NOT NULL, input TEXT NOT NULL, text TEXT NOT NULL, uses INTEGER NOT NULL,

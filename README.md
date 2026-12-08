@@ -1,4 +1,4 @@
-# 顺手拼音 0.2.17
+# 顺手拼音 0.2.18
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -6,13 +6,21 @@
 
 ## 下载与安装
 
-1. 在 [v0.2.17 测试版](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.17) 下载 `Shunshou-Pinyin-0.2.17-macOS.pkg`，然后双击打开。**如果 macOS 提示无法验证安装包**，确认文件来自上面的 GitHub 发布页，再前往 **系统设置 → 隐私与安全性 → 安全性**，找到该安装包，点 **仍要打开**，并在弹出的窗口确认。 [Apple 安装说明](https://support.apple.com/zh-cn/102445)
+1. 在 [v0.2.18 测试版](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.18) 下载 `Shunshou-Pinyin-0.2.18-macOS.pkg`，然后双击打开。**如果 macOS 提示无法验证安装包**，确认文件来自上面的 GitHub 发布页，再前往 **系统设置 → 隐私与安全性 → 安全性**，找到该安装包，点 **仍要打开**，并在弹出的窗口确认。 [Apple 安装说明](https://support.apple.com/zh-cn/102445)
 2. 选择为当前用户安装，然后在 Finder 前往 `~/Applications` 并打开「顺手拼音」。
 3. 点击「添加到 macOS」，再从菜单栏选择「顺手拼音」。也可以先在应用里的试打窗口练习。
 
 需要 macOS 13 或更新版本，支持 Apple 芯片和 Intel。当前安装包是测试构建，应用使用本地签名，安装包尚未使用 Apple Developer ID 签名和公证。
 
-## 0.2.17 更新
+## 更新提醒
+
+从 0.2.18 起，使用系统输入法时，顺手拼音大约每天后台检查一次 GitHub。发现带 macOS 安装包的较新版本后，屏幕右上角会出现提醒，同一版本只自动提示一次。点「前往 GitHub」可查看更新说明并下载，安装由你确认。也可以在输入法菜单或顺手拼音的应用菜单中点「检查更新…」。应用菜单中的「自动检查更新」可以关闭后台检查。
+
+检查只读取本项目的公开发布信息。拼音、输入内容和个人词库保存在本机。旧版用户需先手动安装 0.2.18 或更新版本。
+
+维护者发布新版时，请在 GitHub Releases 发布 `vX.Y.Z`，并随发布上传 `Shunshou-Pinyin-X.Y.Z-macOS.pkg`。公开测试版也会触发提醒。 [GitHub Releases](https://github.com/MichaelHong/shunshou-pinyin/releases)
+
+## 输入体验
 
 短按左侧或右侧 Shift 后松开可切换中英文，光标旁会短暂提示「中」或「英」。
 

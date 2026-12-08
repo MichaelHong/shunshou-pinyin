@@ -81,6 +81,7 @@ final class ShunshouInputController: IMKInputController {
 
     override func activateServer(_ sender: Any!) {
         super.activateServer(sender)
+        Task { @MainActor in UpdateController.shared.scheduleAutomaticChecks() }
         hideLanguageIndicator()
         (sender as? IMKTextInput)?.overrideKeyboard(withKeyboardNamed: "com.apple.keylayout.ABC")
         activeClient = sender as? AnyObject
@@ -121,6 +122,9 @@ final class ShunshouInputController: IMKInputController {
         let settings = NSMenuItem(title: "打开顺手拼音设置…", action: #selector(openSettings), keyEquivalent: "")
         settings.target = self
         menu.addItem(settings)
+        let update = NSMenuItem(title: UpdatePreferences.menuTitle, action: #selector(checkForUpdates), keyEquivalent: "")
+        update.target = self
+        menu.addItem(update)
         return menu
     }
 
@@ -156,6 +160,10 @@ final class ShunshouInputController: IMKInputController {
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.arguments = ["--diagnostics"]
         workspace.openApplication(at: selected, configuration: configuration, completionHandler: nil)
+    }
+
+    @objc private func checkForUpdates(_ sender: NSMenuItem) {
+        Task { @MainActor in UpdateController.shared.check(manually: true) }
     }
 
     private func apply(_ result: KeyResult, wasComposing: Bool, to client: IMKTextInput) {
