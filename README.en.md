@@ -1,4 +1,4 @@
-# Shunshou Pinyin 0.2.19
+# Shunshou Pinyin 0.2.20
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -6,17 +6,17 @@ Shunshou Pinyin is an offline Simplified Chinese input method for macOS. It rank
 
 ## Download and install
 
-1. [Download the v0.2.19 installer](https://github.com/MichaelHong/shunshou-pinyin/releases/download/v0.2.19/Shunshou-Pinyin-0.2.19-macOS.pkg?download=1) and double-click it. **If macOS says it cannot verify the package**, confirm that it came from this project's GitHub release. Go to **System Settings → Privacy & Security**, scroll to **Security**, select **Open Anyway** for the package, and confirm the prompt. [Release page](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.19) · [Apple installation guidance](https://support.apple.com/en-us/102445)
+1. Read the release notes, select **Download the macOS installer**, and double-click the package. **If macOS says it cannot verify the package**, confirm that it came from this project's GitHub release. Go to **System Settings → Privacy & Security**, scroll to **Security**, select **Open Anyway** for the package, and confirm the prompt. [v0.2.20 release page](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.20) · [Apple installation guidance](https://support.apple.com/en-us/102445)
 2. Install the package for the current user. In Finder, open `~/Applications` and launch **顺手拼音**.
-3. Click **添加到 macOS** (Add to macOS), then select **顺手拼音** from the input menu. If the input source is missing from the menu, open **System Settings → Keyboard → Input Sources → Edit** and add it under Simplified Chinese.
+3. Click **添加到 macOS** (Add to macOS) for a first install, or **注册输入法** (Register Input Method) to upgrade. Then select **顺手拼音** from the input menu. If the source is missing, go to **System Settings → Keyboard → Input Sources → Edit** and add it under Simplified Chinese.
 
-The package supports macOS 13 or later on Apple silicon and Intel Macs. The interface is in Simplified Chinese. This test build uses ad hoc app signatures and the installer has yet to receive Apple Developer ID signing and notarization.
+The package supports macOS 13 or later on Apple silicon and Intel Macs. A Windows build has yet to be released. The interface is in Simplified Chinese. This test build uses ad hoc app signatures and the installer has yet to receive Apple Developer ID signing and notarization.
 
 ## Update reminders
 
-Shunshou Pinyin checks GitHub in the background about once a day while you use the system input method. When a newer version with a macOS installer is available, a reminder appears once in the upper-right corner of the screen. Select **下载安装包** (Download Installer) to start the download and see its progress. When it finishes, select **在 Finder 中显示** (Show in Finder), then double-click the package to install it. Select **发布说明** (Release Notes) to see what changed.
+Shunshou Pinyin checks GitHub in the background about once a day while you use the system input method. When a newer version with a macOS installer is available, a reminder appears once in the upper-right corner of the screen. Select **查看发布说明** (View Release Notes) to read what's new and choose your installer on the release page.
 
-Select **检查更新…** (Check for Updates) in the input source menu or the app menu to check immediately. Toggle **自动检查更新** (Automatically Check for Updates) in the app menu to turn off background checks. The check only reads public release information. Your keystrokes, text, and personal dictionary stay on your Mac. On 0.2.18, the update reminder opens the release page. Use the download link at the top of that page to upgrade.
+Select **检查更新…** (Check for Updates) in the input source menu or the app menu to check immediately. Toggle **自动检查更新** (Automatically Check for Updates) in the app menu to turn off background checks. The check only reads public release information. Your keystrokes, text, and personal dictionary stay on your Mac.
 
 To notify users, publish a GitHub Release with the tag `vX.Y.Z` and include the installer asset `Shunshou-Pinyin-X.Y.Z-macOS.pkg`. Published prereleases also qualify. [GitHub Releases](https://github.com/MichaelHong/shunshou-pinyin/releases)
 
