@@ -226,7 +226,7 @@ private final class TrialEditor: NSTextView {
     private var shiftTap = ShiftTap()
 
     override func flagsChanged(with event: NSEvent) {
-        if shiftTap.modifiersChanged(keyCode: event.keyCode, flags: event.modifierFlags) {
+        if shiftTap.modifiersChanged(keyCode: event.keyCode, flags: event.modifierFlags, at: event.timestamp) {
             model?.toggleLanguage()
         }
         super.flagsChanged(with: event)
@@ -238,7 +238,7 @@ private final class TrialEditor: NSTextView {
     }
 
     override func keyDown(with event: NSEvent) {
-        shiftTap.cancel()
+        shiftTap.cancel(while: event.modifierFlags)
         guard let model, model.language == .chinese, let session = model.session else {
             super.keyDown(with: event)
             return
@@ -252,7 +252,7 @@ private final class TrialEditor: NSTextView {
     }
 
     override func mouseDown(with event: NSEvent) {
-        shiftTap.cancel()
+        shiftTap.cancel(while: event.modifierFlags)
         if let model, let session = model.session {
             if session.isActive {
                 insertText(session.raw, replacementRange: NSRange(location: NSNotFound, length: 0))

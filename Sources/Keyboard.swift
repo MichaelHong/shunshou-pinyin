@@ -9,10 +9,12 @@ enum InputLanguage: CaseIterable {
 }
 
 struct ShiftTap {
+    private static let maximumTapDuration: TimeInterval = 0.6
     private var shiftHeld = false
-    private var pressedKey: UInt16?
+    private var press: (keyCode: UInt16, timestamp: TimeInterval)?
 
-    mutating func modifiersChanged(keyCode: UInt16, flags: NSEvent.ModifierFlags) -> Bool {
+    mutating func modifiersChanged(keyCode: UInt16, flags: NSEvent.ModifierFlags,
+                                   at timestamp: TimeInterval = ProcessInfo.processInfo.systemUptime) -> Bool {
         let wasHeld = shiftHeld
         shiftHeld = flags.contains(.shift)
         guard keyCode == kVK_Shift || keyCode == kVK_RightShift,
@@ -21,15 +23,23 @@ struct ShiftTap {
             return false
         }
         if shiftHeld {
-            pressedKey = wasHeld ? nil : keyCode
+            press = wasHeld ? nil : (keyCode, timestamp)
             return false
         }
-        let tapped = pressedKey == keyCode
+        let tapped = press.map {
+            $0.keyCode == keyCode && (0...Self.maximumTapDuration).contains(timestamp - $0.timestamp)
+        } ?? false
         cancel()
         return tapped
     }
 
-    mutating func cancel() { pressedKey = nil }
+    mutating func cancel() { press = nil }
+
+    mutating func cancel(while flags: NSEvent.ModifierFlags) {
+        // Key and mouse events can resynchronize Shift when the host drops a release event.
+        shiftHeld = flags.contains(.shift)
+        cancel()
+    }
 }
 
 struct KeyResult {

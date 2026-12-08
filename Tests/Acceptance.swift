@@ -233,6 +233,18 @@ struct Acceptance {
         _ = shiftTap.modifiersChanged(keyCode: 56, flags: .shift)
         equal(shiftTap.modifiersChanged(keyCode: 60, flags: []), false, "pressing both Shift keys does not switch")
         equal(shiftTap.modifiersChanged(keyCode: 56, flags: []), false, "a Shift release after a focus change does not switch")
+        _ = shiftTap.modifiersChanged(keyCode: 56, flags: .shift)
+        shiftTap.cancel(while: [])
+        _ = shiftTap.modifiersChanged(keyCode: 56, flags: .shift)
+        equal(shiftTap.modifiersChanged(keyCode: 56, flags: []), true,
+              "a plain key after a missed release lets the next Shift tap switch")
+        _ = shiftTap.modifiersChanged(keyCode: 56, flags: .shift, at: 10)
+        equal(shiftTap.modifiersChanged(keyCode: 56, flags: [], at: 10.8), false, "holding Shift does not switch")
+        _ = shiftTap.modifiersChanged(keyCode: 60, flags: .shift, at: 11)
+        equal(shiftTap.modifiersChanged(keyCode: 60, flags: [], at: 11.2), true, "a right tap works after a left hold")
+        _ = shiftTap.modifiersChanged(keyCode: 56, flags: .shift, at: 12)
+        shiftTap.cancel(while: .shift)
+        equal(shiftTap.modifiersChanged(keyCode: 56, flags: [], at: 12.2), false, "a shifted letter cancels the tap")
 
         for letter in "nihao" { _ = key(String(letter)) }
         let wordsBeforeEnglish = store.allWords(profile: store.profile)

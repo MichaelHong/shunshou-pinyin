@@ -30,6 +30,7 @@ final class ShunshouInputController: IMKInputController {
     private lazy var composition = InputMethodState.shared.session()
     private let noRange = NSRange(location: NSNotFound, length: NSNotFound)
     private var panel: NSPanel?
+    private var languageIndicatorDismissal: DispatchWorkItem?
     private weak var activeClient: AnyObject?
     private var caret = NSRect.zero
     private var shiftTap = ShiftTap()
@@ -45,18 +46,20 @@ final class ShunshouInputController: IMKInputController {
         activeClient = sender as AnyObject
         if IsSecureEventInputEnabled() {
             shiftTap = ShiftTap()
+            hideLanguageIndicator()
             if composition?.isActive == true { client.insertText("", replacementRange: noRange) }
             composition?.cancel(resetContext: true, outcome: nil)
             panel?.orderOut(nil)
             return false
         }
         if event.type == .flagsChanged {
-            if shiftTap.modifiersChanged(keyCode: event.keyCode, flags: event.modifierFlags) {
+            if shiftTap.modifiersChanged(keyCode: event.keyCode, flags: event.modifierFlags, at: event.timestamp) {
                 setLanguage(InputMethodState.shared.language.other, for: client)
             }
             return false
         }
-        shiftTap.cancel()
+        shiftTap.cancel(while: event.modifierFlags)
+        hideLanguageIndicator()
         guard InputMethodState.shared.language == .chinese, let composition else { return false }
         guard event.type == .keyDown else {
             if composition.isActive {
@@ -78,6 +81,7 @@ final class ShunshouInputController: IMKInputController {
 
     override func activateServer(_ sender: Any!) {
         super.activateServer(sender)
+        hideLanguageIndicator()
         (sender as? IMKTextInput)?.overrideKeyboard(withKeyboardNamed: "com.apple.keylayout.ABC")
         activeClient = sender as? AnyObject
         shiftTap = ShiftTap()
@@ -93,6 +97,7 @@ final class ShunshouInputController: IMKInputController {
     }
 
     override func commitComposition(_ sender: Any!) {
+        hideLanguageIndicator()
         guard let composition else { return }
         let raw = composition.raw
         let secure = IsSecureEventInputEnabled()
@@ -129,6 +134,7 @@ final class ShunshouInputController: IMKInputController {
     private func setLanguage(_ language: InputLanguage, for client: IMKTextInput?) {
         let state = InputMethodState.shared
         guard state.language != language, !IsSecureEventInputEnabled() else { return }
+        hideLanguageIndicator()
         state.language = language
         shiftTap.cancel()
         if let composition {
@@ -137,6 +143,7 @@ final class ShunshouInputController: IMKInputController {
             if let client { apply(result, wasComposing: wasComposing, to: client) }
         }
         panel?.orderOut(nil)
+        if let client { showLanguageIndicator(language, near: client) }
     }
 
     @objc private func openSettings(_ sender: NSMenuItem) {
@@ -192,15 +199,6 @@ final class ShunshouInputController: IMKInputController {
             panel?.orderOut(nil)
             return
         }
-        var rectangle = NSRect.zero
-        _ = client.attributes(forCharacterIndex: 0, lineHeightRectangle: &rectangle)
-        if rectangle.height > 0, rectangle.origin.x.isFinite, rectangle.origin.y.isFinite { caret = rectangle }
-        guard caret.height > 0 else {
-            panel?.orderOut(nil)
-            return
-        }
-        let screen = NSScreen.screens.first { $0.frame.intersects(caret) } ?? NSScreen.main
-        guard let frame = screen?.visibleFrame else { return }
         let font = InputMethodState.shared.store?.fontSize ?? 28
         let label = composition.selectionLabel
         let page = composition.page + 1
@@ -247,16 +245,53 @@ final class ShunshouInputController: IMKInputController {
         .padding(9)
         .background(Ink.paper)
         .environment(\.colorScheme, .light)
+
+        showPanel(view, near: client)
+    }
+
+    private func showLanguageIndicator(_ language: InputLanguage, near client: IMKTextInput) {
+        let indicator = Text(language == .chinese ? "中" : "英")
+            .font(.system(size: 17, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: 34, height: 30)
+            .background(Ink.accent, in: RoundedRectangle(cornerRadius: 6))
+            .accessibilityLabel(language.title)
+        guard showPanel(indicator, near: client, minimumWidth: 34, acceptsClicks: false) else { return }
+        let dismissal = DispatchWorkItem { [weak self] in self?.hideLanguageIndicator() }
+        languageIndicatorDismissal = dismissal
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8, execute: dismissal)
+    }
+
+    private func hideLanguageIndicator() {
+        guard let dismissal = languageIndicatorDismissal else { return }
+        dismissal.cancel()
+        languageIndicatorDismissal = nil
+        panel?.orderOut(nil)
+    }
+
+    @discardableResult
+    private func showPanel<Content: View>(_ view: Content, near client: IMKTextInput,
+                                          minimumWidth: CGFloat = 100, acceptsClicks: Bool = true) -> Bool {
+        var rectangle = NSRect.zero
+        _ = client.attributes(forCharacterIndex: 0, lineHeightRectangle: &rectangle)
+        if rectangle.height > 0, rectangle.origin.x.isFinite, rectangle.origin.y.isFinite { caret = rectangle }
+        guard caret.height > 0,
+              let frame = (NSScreen.screens.first { $0.frame.intersects(caret) } ?? NSScreen.main)?.visibleFrame else {
+            panel?.orderOut(nil)
+            return false
+        }
         let host = NSHostingView(rootView: view)
         var size = host.fittingSize
-        size.width = max(100, min(size.width, frame.width - 12))
+        size.width = max(minimumWidth, min(size.width, frame.width - 12))
         let window = panel ?? makeWindow()
+        window.ignoresMouseEvents = !acceptsClicks
         window.contentView = host
         let x = min(max(frame.minX + 6, caret.minX), frame.maxX - size.width - 6)
         let below = caret.minY - size.height - 5
         let y = below < frame.minY ? min(caret.maxY + 5, frame.maxY - size.height) : below
         window.setFrame(NSRect(origin: NSPoint(x: x, y: y), size: size), display: true)
         window.orderFrontRegardless()
+        return true
     }
 
     private func makeWindow() -> NSPanel {

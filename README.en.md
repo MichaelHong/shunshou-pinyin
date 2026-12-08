@@ -1,4 +1,4 @@
-# Shunshou Pinyin 0.2.16
+# Shunshou Pinyin 0.2.17
 
 [简体中文](README.md) · [English](README.en.md)
 
@@ -6,16 +6,17 @@ Shunshou Pinyin is an offline Simplified Chinese input method for macOS. It rank
 
 ## Download and install
 
-1. Download `Shunshou-Pinyin-0.2.16-macOS.pkg` from the [v0.2.16 prerelease](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.16).
-2. Open the package and install it for the current user. In Finder, open `~/Applications` and launch **顺手拼音**.
+1. Download `Shunshou-Pinyin-0.2.17-macOS.pkg` from the [v0.2.17 prerelease](https://github.com/MichaelHong/shunshou-pinyin/releases/tag/v0.2.17) and double-click it. **If macOS says it cannot verify the package**, confirm that it came from the GitHub release above. Go to **System Settings → Privacy & Security**, scroll to **Security**, select **Open Anyway** for the package, and confirm the prompt. [Apple installation guidance](https://support.apple.com/en-us/102445)
+2. Install the package for the current user. In Finder, open `~/Applications` and launch **顺手拼音**.
 3. Click **添加到 macOS** (Add to macOS), then select **顺手拼音** from the input menu. If the input source is missing from the menu, open **System Settings → Keyboard → Input Sources → Edit** and add it under Simplified Chinese.
 
 The package supports macOS 13 or later on Apple silicon and Intel Macs. The interface is in Simplified Chinese. This test build uses ad hoc app signatures and the installer has yet to receive Apple Developer ID signing and notarization.
 
-## What's new in 0.2.16
+## What's new in 0.2.17
 
-- Full-pinyin sentence ranking gives more weight to recognizable words and common neighboring characters. Type `daxuekaoshi` to try the first candidate **大学考试** (university exam).
-- The bundled dictionary contains 253,557 offline entries, including vocabulary for customer support, shipping, store operations, business reporting, and watches.
+Tap and release either Shift key to switch between Chinese and English. A brief **中** (Chinese) or **英** (English) indicator appears near the caret.
+
+Full-pinyin sentence ranking gives more weight to recognizable words and common neighboring characters. Type `daxuekaoshi` to try the first candidate **大学考试** (university exam). The bundled dictionary contains 253,557 offline entries, including vocabulary for customer support, shipping, store operations, business reporting, and watches.
 
 ## Typing and learning
 
