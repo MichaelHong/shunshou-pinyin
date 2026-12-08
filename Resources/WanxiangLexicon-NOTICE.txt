@@ -1,0 +1,15 @@
+extended_phrases.tsv includes an adapted subset of the Wanxiang Pinyin basic lexicon by amzxyz.
+Source: https://github.com/amzxyz/rime-wanxiang-data/blob/8c69c7731139618bfea5a9fab72c03de6d5c3872/dicts/jichu.dict.yaml
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+The license text is included as WanxiangLexicon-LICENSE.txt.
+
+Changes: selected 180,055 multi-character readings absent from the existing lexicon using the
+source frequency weights, with additional coverage of phrases of five or more characters.
+Removed tone marks, converted ü to v, normalized spaces, and rescaled the supplied frequency weights.
+Project-maintained common phrases appear in a separately marked section of the TSV.
+
+ecommerce_phrases.tsv also contains selected and normalized Wanxiang word readings,
+organized by topic and rescaled. Other entries are project-maintained operational terms,
+watch vocabulary, abbreviations, and publicly listed brand or model names.
+Catalog references: https://www.abart.com/collections/men-watches and https://tidwatches.com/collections
